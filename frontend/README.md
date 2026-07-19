@@ -1,16 +1,57 @@
-# React + Vite
+# Frontend — Payout Management UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite + Tailwind CSS v4 frontend.
 
-Currently, two official plugins are available:
+## Setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+```
 
-## React Compiler
+## Commands
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview production build locally |
 
-## Expanding the Oxlint configuration
+> Development server runs on **http://localhost:5173**
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Project Structure
+
+```
+frontend/
+├── src/
+│   ├── components/
+│   │   ├── Dashboard.jsx       # Wallet balance & stats overview
+│   │   ├── SalesTable.jsx      # Add sales & trigger advance payout
+│   │   ├── AdminPanel.jsx      # Reconcile pending sales
+│   │   └── PayoutHistory.jsx   # Withdraw funds & payout history
+│   ├── App.jsx                 # Root layout, tab nav, user switcher
+│   ├── App.css                 # Button styles, badges, toast animations
+│   ├── index.css               # Global dark theme, glassmorphism
+│   └── main.jsx                # React entry point
+├── index.html
+├── vite.config.js
+└── package.json
+```
+
+## API Base URL
+
+All components call the backend directly via axios at:
+
+```
+http://localhost:5000/api
+```
+
+Make sure the backend is running before starting the frontend.
+
+## UI Tabs
+
+| Tab | Description |
+|-----|-------------|
+| **Dashboard** | Wallet balance, total/pending earnings, sale counts |
+| **Sales** | View all sales, add a new sale, run 10% advance payout |
+| **Admin Panel** | Approve or reject pending sales, view reconciliation breakdown |
+| **Payouts** | Withdraw wallet funds, view payout history, simulate failure/cancel |
